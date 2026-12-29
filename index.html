@@ -138,7 +138,51 @@ window.fetch=async (req,opts)=>{
 };
 window.addEventListener('unhandledrejection',e=>{const s=document.getElementById('status-notice');if(s&&document.getElementById('status').style.visibility!=='hidden'){s.style.display='block';s.textContent=String(e.reason)}});
 })();
-</script><script src="index.js"></script>
+</script><script>
+(() => {
+  const canvas = document.getElementById('canvas');
+  if (!canvas.requestPointerLock || !document.exitPointerLock) return;
+  const acquire = canvas.requestPointerLock.bind(canvas);
+  const release = document.exitPointerLock.bind(document);
+  let playing = false, pending = false;
+  const locked = () => document.pointerLockElement === canvas;
+  const hint = document.createElement('div');
+  hint.textContent = 'Click to lock mouse';
+  hint.style.cssText = 'position:fixed;bottom:12%;left:50%;transform:translateX(-50%);pointer-events:none;background:#110f0dea;padding:9px 18px;color:#f5dfb6;border:1px solid #937047;z-index:99';
+  hint.hidden = true;
+  document.body.appendChild(hint);
+  function sync() {
+    pending = false;
+    if (!playing && locked()) release();
+    hint.hidden = !playing || locked();
+  }
+  function capture() {
+    if (!playing || pending || locked()) return;
+    pending = true;
+    try {
+      const result = acquire();
+      if (result) result.then(sync, sync);
+    } catch { sync(); }
+  }
+  // Track Godot's requested mode separately from the browser's actual lock.
+  canvas.requestPointerLock = () => { playing = true; capture(); };
+  document.exitPointerLock = () => {
+    playing = false;
+    hint.hidden = true;
+    if (locked()) return release();
+  };
+  document.addEventListener('pointerlockchange', sync);
+  document.addEventListener('pointerlockerror', sync);
+  canvas.addEventListener('mousedown', e => {
+    if (e.button !== 0 || !playing || locked()) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    canvas.focus();
+    capture();
+  }, true);
+})();
+</script>
+<script src="index.js"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":134151220,"index.wasm":1508095},"focusCanvas":true,"gdextensionLibs":["libgdsqlite.web.template_release.wasm32.nothreads.wasm"],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
