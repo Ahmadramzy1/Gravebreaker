@@ -116,7 +116,7 @@ body {
 
 		<script id="gb-parts">
 (()=>{
-const parts={"index.pck": [134151444, ["6f1c3af41a67b291d643.bin", "84eb6dda15a6b14f5e18.bin", "a9779bea7b1688fdf93f.bin", "ceeb8581aef3e4d41328.bin", "341cb2b6eac4adb8406f.bin", "0271e064f8c95585ad8d.bin", "7320f3319f440141a1a5.bin", "2b9b232ffe49a0e54869.bin", "b41f210209c3ea1c10d4.bin", "8489147181add724e625.bin", "de45c2a8b61b8c91527d.bin", "67736fa56b869c92997c.bin", "b14b0cc4600c5dd04b7a.bin"]], "index.side.wasm": [44077147, ["beb5ca71486b205e1751.bin", "3634d93eee657723ef7c.bin", "29f2fb26368d29c4e482.bin", "eb32d2efbce1dc44c048.bin", "25b459080fddfe798583.bin"]], "index.wasm": [1508095, ["6d5028c37b0d0fdea6e2.bin"]], "libgdsqlite.web.template_release.wasm32.nothreads.wasm": [2469486, ["b47f12d9c2c4f4b88603.bin"]]}, net=window.fetch.bind(window);
+const parts={"index.pck": [134152644, ["52d9792a072e357096be.bin", "84eb6dda15a6b14f5e18.bin", "a9779bea7b1688fdf93f.bin", "ceeb8581aef3e4d41328.bin", "341cb2b6eac4adb8406f.bin", "0271e064f8c95585ad8d.bin", "7320f3319f440141a1a5.bin", "2b9b232ffe49a0e54869.bin", "b41f210209c3ea1c10d4.bin", "8489147181add724e625.bin", "de45c2a8b61b8c91527d.bin", "67736fa56b869c92997c.bin", "83ced8006196d2d78570.bin"]], "index.side.wasm": [44077147, ["beb5ca71486b205e1751.bin", "3634d93eee657723ef7c.bin", "29f2fb26368d29c4e482.bin", "eb32d2efbce1dc44c048.bin", "25b459080fddfe798583.bin"]], "index.wasm": [1508095, ["6d5028c37b0d0fdea6e2.bin"]], "libgdsqlite.web.template_release.wasm32.nothreads.wasm": [2469486, ["b47f12d9c2c4f4b88603.bin"]]}, net=window.fetch.bind(window);
 window.fetch=async (req,opts)=>{
  const key=new URL(typeof req==='string'?req:req.url||req,location.href).pathname.split('/').pop();
  if(!parts[key])return net(req,opts);
@@ -206,7 +206,7 @@ window.addEventListener('unhandledrejection',e=>{const s=document.getElementById
 </script>
 <script src="engine-audio.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":134151444,"index.wasm":1508095},"focusCanvas":true,"gdextensionLibs":["libgdsqlite.web.template_release.wasm32.nothreads.wasm"],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":134152644,"index.wasm":1508095},"focusCanvas":true,"gdextensionLibs":["libgdsqlite.web.template_release.wasm32.nothreads.wasm"],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 GODOT_CONFIG.onExit=()=>location.reload();const engine = new Engine(GODOT_CONFIG);
 
